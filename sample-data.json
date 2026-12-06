@@ -1,0 +1,128 @@
+{
+  "personal": {
+    "fullName": "Sarah Johnson",
+    "role": "Full-Stack Software Developer",
+    "bio": "Passionate developer focused on creating innovative solutions and exceptional user experiences. I bring creativity, technical expertise, and a commitment to excellence in every project.",
+    "aboutMe": "Experienced full-stack developer with over 5 years of experience building scalable web applications and delivering high-quality software solutions. Additionally, I specialize in modern JavaScript frameworks and cloud technologies. Furthermore, I'm passionate about clean code, test-driven development, and mentoring junior developers. In particular, I excel at transforming complex requirements into elegant, maintainable solutions that drive business value."
+  },
+  "skills": [
+    {
+      "name": "JavaScript",
+      "level": "expert"
+    },
+    {
+      "name": "React",
+      "level": "advanced"
+    },
+    {
+      "name": "Node.js",
+      "level": "advanced"
+    },
+    {
+      "name": "Python",
+      "level": "intermediate"
+    },
+    {
+      "name": "MongoDB",
+      "level": "advanced"
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "intermediate"
+    },
+    {
+      "name": "Docker",
+      "level": "intermediate"
+    },
+    {
+      "name": "AWS",
+      "level": "intermediate"
+    },
+    {
+      "name": "Git",
+      "level": "advanced"
+    },
+    {
+      "name": "TypeScript",
+      "level": "advanced"
+    }
+  ],
+  "projects": [
+    {
+      "title": "E-Commerce Platform",
+      "description": "Developed and deployed a comprehensive e-commerce platform with modern best practices. This solution improves efficiency and user engagement through features like real-time inventory management, secure payment processing, and personalized product recommendations.",
+      "technologies": "React, Node.js, Express, MongoDB, Stripe, Redis",
+      "link": "https://github.com/sarahjohnson/ecommerce-platform"
+    },
+    {
+      "title": "Task Management Dashboard",
+      "description": "Architected and implemented a full-featured task management application utilizing industry-standard technologies. The implementation demonstrates strong technical capabilities with features including real-time collaboration, custom workflows, and advanced analytics.",
+      "technologies": "Vue.js, Firebase, Tailwind CSS, Chart.js",
+      "link": "https://taskmanager-demo.netlify.app"
+    },
+    {
+      "title": "Weather Analytics App",
+      "description": "Created a comprehensive weather analytics application with focus on performance and user experience. Integrated multiple weather APIs, implemented data visualization, and optimized for mobile-first design. This project showcases modern development practices.",
+      "technologies": "React Native, Redux, OpenWeather API, D3.js",
+      "link": "https://github.com/sarahjohnson/weather-analytics"
+    },
+    {
+      "title": "Social Media Automation Tool",
+      "description": "Engineered a robust social media automation platform following scalable architecture patterns. Enables scheduling posts across multiple platforms, analytics tracking, and AI-powered content suggestions, improving performance by 30%.",
+      "technologies": "Python, Django, Celery, PostgreSQL, React",
+      "link": "https://github.com/sarahjohnson/social-automation"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior Full-Stack Developer",
+      "company": "TechCorp Solutions",
+      "from": "Jan 2021",
+      "to": "Present",
+      "description": "Spearheaded development of enterprise-level web applications, improving performance by 30%. Led cross-functional teams of 6 developers, implemented CI/CD pipelines, and mentored junior developers. Delivered 15+ major features serving over 10,000 users."
+    },
+    {
+      "title": "Full-Stack Developer",
+      "company": "StartupHub Inc.",
+      "from": "Jun 2019",
+      "to": "Dec 2020",
+      "description": "Developed microservices architecture for scalable SaaS platform, reducing load time by 40%. Collaborated on building RESTful APIs, implementing authentication systems, and optimizing database queries, resulting in improved team efficiency and product quality."
+    },
+    {
+      "title": "Junior Developer",
+      "company": "WebDev Agency",
+      "from": "Mar 2018",
+      "to": "May 2019",
+      "description": "Implemented responsive web designs and interactive features for client projects, increasing user engagement by 25%. Collaborated with designers and backend developers to deliver pixel-perfect implementations. Contributed to improved team efficiency and product quality."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "Stanford University",
+      "year": "2014 - 2018"
+    },
+    {
+      "degree": "AWS Certified Solutions Architect",
+      "institution": "Amazon Web Services",
+      "year": "2021"
+    },
+    {
+      "degree": "React Advanced Patterns Certification",
+      "institution": "Frontend Masters",
+      "year": "2022"
+    }
+  ],
+  "contact": {
+    "email": "sarah.johnson@email.com",
+    "phone": "+1 (555) 123-4567",
+    "location": "San Francisco, CA",
+    "linkedin": "https://linkedin.com/in/sarahjohnson",
+    "github": "https://github.com/sarahjohnson",
+    "website": "https://sarahjohnson.dev"
+  },
+  "theme": "dark",
+  "layout": "two-column",
+  "timestamp": "2026-02-09T12:00:00.000Z",
+  "version": "1.0"
+}

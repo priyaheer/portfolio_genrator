@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portfolio Generator - Create Your Professional Portfolio</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" fill="#6366f1" opacity="0.2"/>
+                    <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="#6366f1"/>
+                </svg>
+                <h1>AI Portfolio Generator</h1>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-secondary" id="loadPortfolioBtn">
+                    <span>📂</span> Load Saved
+                </button>
+                <button class="btn-secondary" id="clearFormBtn">
+                    <span>🗑️</span> Clear All
+                </button>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Input Form -->
+            <aside class="form-panel" id="formPanel">
+                <div class="panel-header">
+                    <h2>Portfolio Builder</h2>
+                    <p class="subtitle">Fill in your details and let AI enhance them</p>
+                </div>
+
+                <form id="portfolioForm" class="portfolio-form">
+                    <!-- Personal Information Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>👤 Personal Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="e.g., John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Professional Role *</label>
+                            <input type="text" id="role" name="role" required placeholder="e.g., Full Stack Developer">
+                            <button type="button" class="btn-ai-enhance" data-field="role">
+                                ✨ AI Enhance
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">Short Bio</label>
+                            <textarea id="bio" name="bio" rows="3" placeholder="Tell us about yourself in a few words..."></textarea>
+                            <button type="button" class="btn-ai-enhance" data-field="bio">
+                                ✨ AI Enhance
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label for="aboutMe">About Me (Detailed)</label>
+                            <textarea id="aboutMe" name="aboutMe" rows="5" placeholder="Write a detailed description about your background, passion, and goals..."></textarea>
+                            <button type="button" class="btn-ai-enhance" data-field="aboutMe">
+                                ✨ AI Enhance
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Skills Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>💡 Skills</h3>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" class="btn-ai-enhance" id="autoPopulateSkillsBtn" style="margin: 0;">
+                                    ✨ AI Suggest Skills
+                                </button>
+                                <button type="button" class="btn-add" id="addSkillBtn">+ Add Skill</button>
+                            </div>
+                        </div>
+                        <div id="skillsContainer" class="dynamic-list">
+                            <div class="skill-item">
+                                <div class="form-row">
+                                    <input type="text" class="skill-name" placeholder="Skill name (e.g., JavaScript)" value="">
+                                    <select class="skill-level">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced" selected>Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                    <button type="button" class="btn-enhance-skill" title="Enhance skill name" style="padding: 4px 8px; font-size: 0.8rem; background: #667eea; color: white; border-radius: 4px;">✨</button>
+                                    <button type="button" class="btn-remove" title="Remove skill">×</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Projects Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>🚀 Projects</h3>
+                            <button type="button" class="btn-add" id="addProjectBtn">+ Add Project</button>
+                        </div>
+                        <div id="projectsContainer" class="dynamic-list">
+                            <div class="project-item">
+                                <div class="form-group">
+                                    <label>Project Title *</label>
+                                    <input type="text" class="project-title" placeholder="e.g., E-commerce Platform" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="project-description" rows="3" placeholder="Describe what the project does..."></textarea>
+                                    <button type="button" class="btn-ai-enhance" data-type="project-description">
+                                        ✨ AI Enhance
+                                    </button>
+                                </div>
+                                <div class="form-group">
+                                    <label>Technologies Used</label>
+                                    <input type="text" class="project-tech" placeholder="e.g., React, Node.js, MongoDB">
+                                </div>
+                                <div class="form-group">
+                                    <label>Project Link (URL)</label>
+                                    <input type="url" class="project-link" placeholder="https://...">
+                                </div>
+                                <button type="button" class="btn-remove-project">Remove Project</button>
+                                <hr>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Experience Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>💼 Experience</h3>
+                            <button type="button" class="btn-add" id="addExperienceBtn">+ Add Experience</button>
+                        </div>
+                        <div id="experienceContainer" class="dynamic-list">
+                            <div class="experience-item">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="exp-title" placeholder="e.g., Senior Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" class="exp-company" placeholder="e.g., Tech Corp">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="exp-from" placeholder="e.g., Jan 2020">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="exp-to" placeholder="e.g., Present">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                    <button type="button" class="btn-ai-enhance" data-type="exp-description">
+                                        ✨ AI Enhance
+                                    </button>
+                                </div>
+                                <button type="button" class="btn-remove-experience">Remove Experience</button>
+                                <hr>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Education Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>🎓 Education</h3>
+                            <button type="button" class="btn-add" id="addEducationBtn">+ Add Education</button>
+                        </div>
+                        <div id="educationContainer" class="dynamic-list">
+                            <div class="education-item">
+                                <div class="form-group">
+                                    <label>Degree / Certificate</label>
+                                    <input type="text" class="edu-degree" placeholder="e.g., B.Sc. Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Institution</label>
+                                    <input type="text" class="edu-institution" placeholder="e.g., XYZ University">
+                                </div>
+                                <div class="form-group">
+                                    <label>Year</label>
+                                    <input type="text" class="edu-year" placeholder="e.g., 2018 - 2022">
+                                </div>
+                                <button type="button" class="btn-remove-education">Remove Education</button>
+                                <hr>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Contact Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>📧 Contact Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="City, Country">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label for="github">GitHub</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Personal Website</label>
+                            <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+                        </div>
+                    </section>
+
+                    <!-- Theme & Customization -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h3>🎨 Theme & Style</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>Choose Theme</label>
+                            <div class="theme-selector">
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="light" checked>
+                                    <span class="theme-card light-theme">
+                                        <span class="theme-name">Light</span>
+                                    </span>
+                                </label>
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="dark">
+                                    <span class="theme-card dark-theme">
+                                        <span class="theme-name">Dark</span>
+                                    </span>
+                                </label>
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="minimal">
+                                    <span class="theme-card minimal-theme">
+                                        <span class="theme-name">Minimal</span>
+                                    </span>
+                                </label>
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="creative">
+                                    <span class="theme-card creative-theme">
+                                        <span class="theme-name">Creative</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Layout Style</label>
+                            <select id="layoutStyle" name="layoutStyle">
+                                <option value="single-column">Single Column</option>
+                                <option value="two-column" selected>Two Column</option>
+                                <option value="modern-grid">Modern Grid</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary" id="generatePreviewBtn">
+                            🔍 Generate Preview
+                        </button>
+                        <button type="button" class="btn-secondary" id="savePortfolioBtn">
+                            💾 Save Progress
+                        </button>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Right Panel: Live Preview -->
+            <main class="preview-panel" id="previewPanel">
+                <div class="preview-header">
+                    <h2>Live Preview</h2>
+                    <div class="preview-controls">
+                        <button class="btn-icon" id="toggleViewBtn" title="Toggle mobile/desktop view">
+                            <span>📱</span>
+                        </button>
+                        <button class="btn-icon" id="refreshPreviewBtn" title="Refresh preview">
+                            <span>🔄</span>
+                        </button>
+                        <div class="export-dropdown">
+                            <button class="btn-primary" id="exportBtn">
+                                📥 Export
+                            </button>
+                            <div class="dropdown-menu" id="exportMenu">
+                                <button data-export="html">Export as HTML</button>
+                                <button data-export="react">Export as React (JSX)</button>
+                                <button data-export="pdf">Export as PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-placeholder">
+                        <svg width="100" height="100" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+                            <path d="M50 20 L50 50 L70 65" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h3>Your Portfolio Preview</h3>
+                        <p>Fill in the form and click "Generate Preview" to see your portfolio come to life!</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>AI is enhancing your content...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/storageManager.js"></script>
+    <script src="js/aiEnhancer.js"></script>
+    <script src="js/themeManager.js"></script>
+    <script src="js/portfolioGenerator.js"></script>
+    <script src="js/exportManager.js"></script>
+    <script src="js/formHandler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
